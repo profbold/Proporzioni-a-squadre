@@ -31,11 +31,11 @@ h1,h2{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
 .top{display:flex;align-items:center;gap:14px;padding:10px max(2vw,12px);border-bottom:2px solid var(--ink);flex-wrap:wrap}
 .brand{font-weight:900;font-size:22px;display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand svg{width:34px;height:34px}
-.score{display:flex;gap:10px;flex-wrap:wrap}
+.score{display:flex;gap:8px;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:10px;border:2px solid var(--ln);border-radius:12px;padding:4px 6px 4px 12px;transition:border-color .3s,transform .3s}
 .chip.on{border-color:var(--c);box-shadow:inset 0 -5px 0 var(--c)}
 .chip b{font-size:15px}
-.chip .pts{font-weight:900;font-size:26px;font-variant-numeric:tabular-nums;color:var(--c);min-width:2.6em;text-align:right}
+.chip .pts{font-weight:900;font-size:24px;font-variant-numeric:tabular-nums;color:var(--c);min-width:2.6em;text-align:right}
 .chip .adj{display:flex;flex-direction:column;gap:2px}
 .chip .adj button{min-height:20px;padding:0 6px;font-size:12px;border-width:1px;border-radius:5px;line-height:1.2}
 .tools{display:flex;gap:8px}
@@ -73,7 +73,7 @@ h1,h2{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
     </ol>
   </div>
   <form class="form" id="form">
-    <div><label>Numero di squadre</label><div class="seg" id="nteams"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4" class="on">4</button></div></div>
+    <div><label>Numero di squadre</label><div class="seg" id="nteams"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5" class="on">5</button></div></div>
     <div><label>Nomi delle squadre</label><div class="names" id="names"></div></div>
     <div><label>Cronometro</label><div class="seg" id="tmode"><button type="button" data-t="1" class="on">da 60 a 150 s</button><button type="button" data-t="1.5">Più lento</button><button type="button" data-t="0">Senza</button></div></div>
     <button class="pri go" type="submit">Apri l'officina</button>
@@ -81,7 +81,7 @@ h1,h2{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
 </section>
 
 <style>
-.board{height:calc(100vh - 70px);min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px max(2vw,12px);gap:12px}
+.board{height:calc(100vh - var(--top,70px));min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px max(2vw,12px);gap:12px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(0,1fr));gap:10px}
 .ch{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;text-align:center;font-weight:800;font-size:clamp(14px,1.4vw,20px);border-bottom:2px solid var(--ink)}
 .ch svg{width:clamp(34px,4vw,56px);height:clamp(34px,4vw,56px)}
@@ -101,7 +101,7 @@ h1,h2{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
 </section>
 
 <style>
-.task{height:calc(100vh - 70px);min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr);}
+.task{height:calc(100vh - var(--top,70px));min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr);}
 .tbar{display:flex;align-items:center;gap:16px;padding:10px max(2vw,12px);flex-wrap:wrap;border-bottom:1px solid var(--ln)}
 .tbar .cat{font-weight:900;font-size:24px}
 .tbar .lv{color:var(--mu);font-weight:700}
@@ -185,10 +185,10 @@ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const P=a=>a[R(0,a.length-1)];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const fmt=n=>(Math.round(n*1000)/1000).toLocaleString('it-IT',{maximumFractionDigits:3});
-const COLS=['#0b4f8a','#c1121f','#b7791f','#1f7a46'];
-const DEF=['Alfa','Beta','Gamma','Delta'];
+const COLS=['#0b4f8a','#c1121f','#b7791f','#1f7a46','#7b3fa6'];
+const DEF=['Alfa','Beta','Gamma','Delta','Epsilon'];
 const PTS=[0,100,200,300,400];
-const S={teams:[],turn:0,tiles:[],cur:null,tf:1,n:4,names:[...DEF]};
+const S={teams:[],turn:0,tiles:[],cur:null,tf:1,n:5,names:[...DEF]};
 
 /* ---------- generatori ---------- */
 function percentuali(d){
@@ -472,6 +472,7 @@ document.addEventListener('keydown',e=>{if(!S.cur||S.cur.phase!='answer'||e.targ
   if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==','||e.key=='.')key(',');else if(e.key=='/'){if(S.cur.input.length<9)S.cur.input+='/';$('#inp').textContent=S.cur.input}
   else if(e.key=='Backspace')key('⌫');else if(e.key=='Enter'){e.preventDefault();key('OK')}});
 renderNames();
+const topRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--top',$('.top').offsetHeight+1+'px'));topRO.observe($('.top'));
 }
 </script>
 </body>
